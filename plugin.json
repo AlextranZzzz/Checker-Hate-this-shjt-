@@ -1,0 +1,13 @@
+{
+  "name": "checker-hate-this-shjt",
+  "displayName": "Checker-Hate-this-shjt",
+  "version": "1.0.0",
+  "description": "Defensive web QA and DevTools hardening plugin that helps AI agents audit and protect web apps against client-side tampering, paywall leaks, premature state exposure, and UI/mobile regressions.",
+  "repository": "https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this web app with the 5-step DevTools defense checklist and report any client-trust or UI bugs",
+    "Review my checkout and paywall code to harden against DevTools tampering and state leaks",
+    "Check this page for mobile 375px parity, z-index overlaps, i18n gaps, and accessibility leaks"
+  ]
+}
