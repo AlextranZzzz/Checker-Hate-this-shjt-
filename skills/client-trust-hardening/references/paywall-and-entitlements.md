@@ -7,7 +7,7 @@ When auditing or building SaaS apps, content memberships, or freemium tools, ver
 - **How to defend:**
   - Treat URL query params as untrusted user input.
   - Validate every hydrated parameter against server-verified entitlements before mounting state or triggering media/API calls.
-  - Never allow client-side URL hydration to bypass timer limits (`Preview 15s`) or load locked asset IDs (`BUG-01`).
+  - Never allow client-side URL hydration to bypass timer limits (e.g., short preview timers) or load locked asset IDs.
 
 ## 2. Client Storage (`localStorage` / `sessionStorage` / Unverified Cookies)
 - **What attackers/testers check in DevTools (`Application` tab):** Editing `isPro: "true"`, `credits: 999`, `trialExpired: false`, or `role: "admin"` directly in Storage.
@@ -16,7 +16,7 @@ When auditing or building SaaS apps, content memberships, or freemium tools, ver
   - Store session identity and entitlements in `HttpOnly`, `Secure`, `SameSite` cookies or verify signed JWTs/sessions server-side on every privileged API call.
 
 ## 3. CSS Blur / Hidden DOM Paywalls
-- **What attackers/testers check in DevTools (`Elements` / `Accessibility` tab):** Removing `filter: blur(8px)`, deleting an overlay `<div>`, or reading values via Screen Reader / Console `$0.textContent` (`BUG-09`).
+- **What attackers/testers check in DevTools (`Elements` / `Accessibility` tab):** Removing `filter: blur(8px)`, deleting an overlay `<div>`, or reading values via Screen Reader / Console `$0.textContent`.
 - **How to defend:**
   - **Best practice:** Do not send locked rows, full analytics, or full articles in the API/SSR response for unentitled users; return masked/aggregated placeholder series from the server.
   - **UI-only fallback (for static demo blur only):** Always pair visual blur with `aria-hidden="true"` and `inert` so keyboard focus and assistive tech cannot traverse into masked containers, and never place real proprietary values inside blurred DOM nodes.

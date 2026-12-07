@@ -10,7 +10,7 @@ When building or auditing e-commerce carts, SaaS upgrades, credit top-ups, or bo
   - Reject negative, zero, float, or out-of-range quantities with HTTP `400` and strict schema validation (e.g., Zod).
 
 ## 2. Premature Payment Intent & QR Code Generation
-- **DevTools probe to defend against:** Checking `Network -> Img / Fetch` on page load for dummy order requests (`FMPRO00000`, `BUG-10`) or unauthenticated payment links.
+- **DevTools probe to defend against:** Checking `Network -> Img / Fetch` on page load for dummy order requests (e.g., placeholder order codes like `ORDER00000`) or unauthenticated payment links.
 - **Hardening rules:**
   - Never render payment QR URLs or create payment intents on initial page load.
   - Generate an unpredictable, server-issued `orderCode` (tied to user ID, expected `amount`, `currency`, and expiration timestamp) only after the user explicitly initiates checkout.

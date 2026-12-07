@@ -41,9 +41,11 @@ Use this workflow to systematically inspect a web application—whether via live
 
 List every entry point that mutates the same state (buttons, sliders, presets, keyboard shortcuts, URL query params). Hand off multi-path checks to `state-sync-and-edge-cases`.
 
-## Step 3: Client-Trust & Anti-Tampering Checks
+## Step 3: Client-Trust & Subtle Loophole Hardening
 
-Whenever the app includes gated features, payments/checkouts, or hidden/timed outcomes, invoke `client-trust-hardening` to verify that nothing critical is enforced or leaked solely in the browser.
+Whenever the app includes gated features, payments/checkouts, coupons, multi-step workflows, or hidden/timed outcomes:
+- Invoke `client-trust-hardening` to verify that nothing critical is enforced or leaked solely in the browser.
+- Invoke `subtle-loophole-defense` to catch edge-case bypasses (Unicode/whitespace/case tricks, floating-point rounding, type confusion, step-skipping, TOCTOU races, IDOR/mass assignment, and source-map/debug leaks).
 
 ## Step 4: Boundary, XSS & Rapid-Click Hardening
 
@@ -53,6 +55,6 @@ Run the 5-vector input and concurrency checks from `state-sync-and-edge-cases` o
 
 Run `ui-mobile-a11y-audit` to verify desktop-to-mobile feature parity, popover stacking, localization consistency, and WCAG AA contrast.
 
-## Output & Reference
+## Output
 
-Format all findings using `qa-bug-report`. For concrete examples of how these checks catch real bugs (`BUG-01`–`BUG-10`), read [FocusMix Case Study](./references/focusmix-case-study.md).
+Format all findings using `qa-bug-report`, including Severity, exact Steps to Reproduce, Actual vs. Expected behavior, and code-level hardening fixes.
