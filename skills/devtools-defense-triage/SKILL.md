@@ -41,11 +41,14 @@ Use this workflow to systematically inspect a web application—whether via live
 
 List every entry point that mutates the same state (buttons, sliders, presets, keyboard shortcuts, URL query params). Hand off multi-path checks to `state-sync-and-edge-cases`.
 
-## Step 3: Client-Trust & Subtle Loophole Hardening
+## Step 3: Client-Trust, OWASP & Subtle Loophole Hardening
 
-Whenever the app includes gated features, payments/checkouts, coupons, multi-step workflows, or hidden/timed outcomes:
-- Invoke `client-trust-hardening` to verify that nothing critical is enforced or leaked solely in the browser.
-- Invoke `subtle-loophole-defense` to catch edge-case bypasses (Unicode/whitespace/case tricks, floating-point rounding, type confusion, step-skipping, TOCTOU races, IDOR/mass assignment, and source-map/debug leaks).
+Run targeted defensive security checks based on the app's surface area:
+- **Paywalls, Payments & Hidden Outcomes:** Invoke `client-trust-hardening` to verify nothing critical is enforced or leaked solely in the browser.
+- **Subtle Bypasses & Logic Loopholes:** Invoke `subtle-loophole-defense` for Unicode/whitespace/case tricks, rounding/type confusion, step-skipping, TOCTOU races, mass assignment, and `.map`/debug leaks.
+- **SQLi, XSS & File Uploads:** Invoke `owasp-injection-xss-defense` for query parameterization, DOM/CSP sanitization, and magic-byte/UUID upload hardening.
+- **Brute Force, IDOR & DDoS:** Invoke `auth-access-ddos-defense` for rate limiting, object-level ownership (`WHERE id = $1 AND user_id = $session`), RBAC, and Layer-7 resource bounds.
+- **Secrets & Dependencies:** Invoke `secrets-and-supply-chain-defense` for `NEXT_PUBLIC_`/`VITE_` leaks, `.gitignore`/history checks, and lockfile/CVE auditing.
 
 ## Step 4: Boundary, XSS & Rapid-Click Hardening
 
