@@ -70,5 +70,19 @@ Or clone directly into `~/.gemini/config/plugins/checker-hate-this-shjt` (global
 
 ---
 
+## Validation & CI/CD
+
+Run local structure and link validation anytime:
+```bash
+python3 scripts/validate.py
+```
+
+The GitHub Actions workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) automatically:
+1. Validates manifests, `SKILL.md` frontmatter, and all Markdown links (`scripts/validate.py`).
+2. Tests fresh and idempotent installs on **Ubuntu**, **macOS**, and **Windows** (`setup.sh` / `setup.ps1`).
+3. Packages clean `.tar.gz` and `.zip` release bundles on `main` pushes and `v*` tags.
+
+---
+
 ## Ethical & Authorized Use
 This toolkit is strictly for **authorized QA testing, code review, and defensive security hardening** of web applications you own or have permission to audit.

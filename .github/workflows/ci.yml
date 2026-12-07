@@ -1,0 +1,95 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Manifests, Skills & Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate plugin structure and links
+        run: python3 scripts/validate.py
+
+      - name: Check bash installer syntax
+        run: bash -n scripts/setup.sh
+
+  test-setup:
+    name: Test Setup (${{ matrix.os }})
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Test Unix setup (fresh + idempotent re-run)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          TEST_HOME="${RUNNER_TEMP}/test-home"
+          rm -rf "${TEST_HOME}"
+          mkdir -p "${TEST_HOME}"
+          bash ./scripts/setup.sh --target all --home "${TEST_HOME}"
+          bash ./scripts/setup.sh --target all --home "${TEST_HOME}"
+          python3 scripts/validate.py --verify-install "${TEST_HOME}"
+
+      - name: Test Windows setup (fresh + idempotent re-run)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $TestHome = Join-Path $env:RUNNER_TEMP "test-home"
+          if (Test-Path $TestHome) { Remove-Item -Recurse -Force $TestHome }
+          New-Item -ItemType Directory -Force -Path $TestHome | Out-Null
+          .\scripts\setup.ps1 -Target all -HomeDir $TestHome
+          .\scripts\setup.ps1 -Target all -HomeDir $TestHome
+          python scripts/validate.py --verify-install $TestHome
+
+  package:
+    name: Package Plugin Bundle
+    needs: test-setup
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Build distribution archives
+        run: |
+          mkdir -p dist/checker-hate-this-shjt
+          cp -R plugin.json .claude-plugin AGENTS.md CLAUDE.md README.md LICENSE Basic_QA_Bug_Hunting_Guide.md assets rules skills scripts dist/checker-hate-this-shjt/
+          tar -czf dist/checker-hate-this-shjt.tar.gz -C dist checker-hate-this-shjt
+          (cd dist && zip -qr checker-hate-this-shjt.zip checker-hate-this-shjt)
+
+      - name: Upload bundle artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: checker-hate-this-shjt-bundle
+          path: |
+            dist/checker-hate-this-shjt.tar.gz
+            dist/checker-hate-this-shjt.zip
+          retention-days: 30
