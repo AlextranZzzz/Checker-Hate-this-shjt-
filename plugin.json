@@ -1,13 +1,13 @@
 {
   "name": "checker-hate-this-shjt",
   "displayName": "Checker-Hate-this-shjt",
-  "version": "1.1.0",
-  "description": "Defensive web QA, OWASP security hardening, and anti-DevTools-bypass plugin for Antigravity, Claude Code, and Codex—covering SQLi, XSS, DDoS, Brute Force, IDOR, secret leaks, file uploads, and vulnerable dependencies.",
+  "version": "1.2.0",
+  "description": "Defensive web QA, OWASP security hardening, and anti-DevTools-bypass skills for Antigravity, Claude Code, and Codex—covering SQLi, XSS, DDoS, Brute Force, IDOR, secret leaks, file uploads, and vulnerable dependencies.",
   "repository": "https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Audit this web app with the 5-step DevTools and OWASP defense checklist",
-    "Harden my auth, file uploads, database queries, and checkout against bypasses and attacks",
-    "Scan this repo for exposed API keys, IDORs, vulnerable dependencies, and 375px mobile bugs"
+    "Run /ask-checker to pick the right defensive audit or hardening skill for this project",
+    "Audit this web app with /devtools-defense-triage and report client-trust or OWASP gaps",
+    "Harden my auth, SQL queries, file uploads, and API secrets against bypasses and attacks"
   ]
 }

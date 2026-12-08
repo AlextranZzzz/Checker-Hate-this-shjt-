@@ -1,0 +1,3 @@
+interface:
+  display_name: "Secrets & Supply-Chain Defense"
+  short_description: "Prevent API key leaks and risky dependencies"

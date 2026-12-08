@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask Checker"
+  short_description: "Pick the right security or QA skill"
+policy:
+  allow_implicit_invocation: false

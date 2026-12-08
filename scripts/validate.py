@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Checker-Hate-this-shjt plugin manifests, skills, links, and installs."""
+"""Validate Checker-Hate-this-shjt manifests, skills, openai.yaml parity, links, and installs."""
 
 from __future__ import annotations
 
@@ -53,8 +53,8 @@ def validate_repo(root: pathlib.Path) -> list[str]:
         raise AssertionError(f"Unsupported top-level keys in plugin.json: {sorted(extra)}")
     if not re.match(r"^[a-z0-9-]+$", manifest.get("name", "")):
         raise AssertionError("plugin.json 'name' must be lowercase kebab-case")
-    if not manifest.get("description"):
-        raise AssertionError("plugin.json 'description' is required")
+    if not manifest.get("description") or not manifest.get("version"):
+        raise AssertionError("plugin.json 'description' and 'version' are required")
 
     logo_rel = manifest.get("logo")
     if logo_rel and not (root / logo_rel).is_file():
@@ -65,13 +65,35 @@ def validate_repo(root: pathlib.Path) -> list[str]:
         raise AssertionError("plugin.json 'suggestedPrompts' must have at most 3 entries")
 
     claude_manifest_path = root / ".claude-plugin" / "plugin.json"
-    if not claude_manifest_path.is_file():
-        raise AssertionError("Missing .claude-plugin/plugin.json")
-    claude_manifest = json.loads(claude_manifest_path.read_text(encoding="utf-8"))
-    if claude_manifest.get("name") != manifest["name"]:
-        raise AssertionError(".claude-plugin/plugin.json 'name' does not match plugin.json")
+    marketplace_path = root / ".claude-plugin" / "marketplace.json"
+    if not claude_manifest_path.is_file() or not marketplace_path.is_file():
+        raise AssertionError("Missing .claude-plugin/plugin.json or marketplace.json")
 
-    for req_file in ("rules/AGENTS.md", "AGENTS.md", "CLAUDE.md", "README.md", "scripts/setup.sh", "scripts/setup.ps1"):
+    claude_manifest = json.loads(claude_manifest_path.read_text(encoding="utf-8"))
+    marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+
+    if claude_manifest.get("name") != manifest["name"]:
+        raise AssertionError(".claude-plugin/plugin.json 'name' != plugin.json 'name'")
+    if claude_manifest.get("version") != manifest["version"]:
+        raise AssertionError(".claude-plugin/plugin.json 'version' != plugin.json 'version'")
+
+    mp_plugins = marketplace.get("plugins", [])
+    if not mp_plugins or mp_plugins[0].get("name") != manifest["name"]:
+        raise AssertionError(".claude-plugin/marketplace.json plugin entry mismatch")
+    if mp_plugins[0].get("version") != manifest["version"]:
+        raise AssertionError(".claude-plugin/marketplace.json 'version' != plugin.json 'version'")
+
+    for req_file in (
+        "rules/AGENTS.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "SCOPE.md",
+        "README.md",
+        "skills/README.md",
+        "scripts/setup.sh",
+        "scripts/setup.ps1",
+        "scripts/link-skills.sh",
+    ):
         path = root / req_file
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             raise AssertionError(f"Missing or empty required file: {req_file}")
@@ -96,7 +118,30 @@ def validate_repo(root: pathlib.Path) -> list[str]:
             raise AssertionError(f"{skill_md} name '{meta['name']}' must be lowercase kebab-case")
         if not body.strip():
             raise AssertionError(f"{skill_md} has empty body")
+
+        openai_yaml = skill_md.parent / "agents" / "openai.yaml"
+        if not openai_yaml.is_file():
+            raise AssertionError(f"Missing {openai_yaml}")
+        oy_text = openai_yaml.read_text(encoding="utf-8")
+        if "display_name:" not in oy_text or "short_description:" not in oy_text:
+            raise AssertionError(f"{openai_yaml} must define display_name and short_description")
+
+        is_user_invoked = meta.get("disable-model-invocation", "").lower() == "true"
+        has_allow_false = bool(re.search(r"allow_implicit_invocation:\s*false", oy_text))
+        if is_user_invoked != has_allow_false:
+            raise AssertionError(
+                f"Invocation mismatch for {folder_name}: "
+                f"disable-model-invocation={is_user_invoked} vs allow_implicit_invocation: false ({has_allow_false})"
+            )
+
         skill_names.append(folder_name)
+
+    expected_claude_skills = sorted(f"./skills/{name}" for name in skill_names)
+    actual_claude_skills = sorted(claude_manifest.get("skills", []))
+    if actual_claude_skills != expected_claude_skills:
+        raise AssertionError(
+            f".claude-plugin/plugin.json skills mismatch: expected {expected_claude_skills}, got {actual_claude_skills}"
+        )
 
     for md_file in root.rglob("*.md"):
         content = md_file.read_text(encoding="utf-8")
@@ -127,8 +172,11 @@ def validate_install(home_dir: pathlib.Path, expected_skills: list[str]) -> None
             (home_dir / ".codex" / "skills", "Codex"),
         ):
             skill_md = base / skill / "SKILL.md"
+            openai_yaml = base / skill / "agents" / "openai.yaml"
             if not skill_md.is_file():
                 raise AssertionError(f"{label} install missing {skill_md}")
+            if not openai_yaml.is_file():
+                raise AssertionError(f"{label} install missing {openai_yaml}")
             if (base / skill / skill).exists():
                 raise AssertionError(f"Nested {skill}/{skill} directory detected in {label} install")
 

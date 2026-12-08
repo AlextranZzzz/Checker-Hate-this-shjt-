@@ -24,11 +24,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate plugin structure and links
+      - name: Validate plugin structure, openai.yaml parity, and links
         run: python3 scripts/validate.py
 
+      - name: Check manifest version sync
+        run: python3 scripts/sync-version.py --check
+
       - name: Check bash installer syntax
-        run: bash -n scripts/setup.sh
+        run: |
+          bash -n scripts/setup.sh
+          bash -n scripts/link-skills.sh
 
   test-setup:
     name: Test Setup (${{ matrix.os }})
@@ -81,7 +86,7 @@ jobs:
       - name: Build distribution archives
         run: |
           mkdir -p dist/checker-hate-this-shjt
-          cp -R plugin.json .claude-plugin AGENTS.md CLAUDE.md README.md LICENSE Basic_QA_Bug_Hunting_Guide.md assets rules skills scripts dist/checker-hate-this-shjt/
+          cp -R plugin.json .claude-plugin AGENTS.md CLAUDE.md SCOPE.md README.md LICENSE Basic_QA_Bug_Hunting_Guide.md assets rules skills scripts dist/checker-hate-this-shjt/
           tar -czf dist/checker-hate-this-shjt.tar.gz -C dist checker-hate-this-shjt
           (cd dist && zip -qr checker-hate-this-shjt.zip checker-hate-this-shjt)
 

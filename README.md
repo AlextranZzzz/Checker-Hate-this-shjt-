@@ -1,88 +1,146 @@
 # Checker-Hate-this-shjt
 
-> **Defensive Web QA, OWASP Security & Anti-DevTools-Bypass Kit for Antigravity, Claude Code & Codex**
+> **Defensive Web QA, OWASP Hardening & Anti-DevTools-Bypass Skills for Antigravity, Claude Code & Codex**
 
-**Checker-Hate-this-shjt** equips AI coding and QA agents with structured checklists, audit playbooks, and hardening rules to defend web applications against DevTools snooping, client-side bypasses, subtle edge-case loopholes, and major OWASP/infrastructure attacks.
-
----
-
-## What's Inside
-
-### Always-On Defensive Rules
-- [`rules/AGENTS.md`](rules/AGENTS.md) (Antigravity plugin rule)
-- [`AGENTS.md`](AGENTS.md) (Codex root instructions) & [`CLAUDE.md`](CLAUDE.md) (Claude Code root instructions)
-
-### 9 Modular Agent Skills
-| Skill | Purpose |
-| :--- | :--- |
-| [`devtools-defense-triage`](skills/devtools-defense-triage/SKILL.md) | 5-step Chrome DevTools inspection pipeline (`Console`, `Network`, `Application`, Security Hardening, Boundaries, `375px` Mobile & Lighthouse). |
-| [`client-trust-hardening`](skills/client-trust-hardening/SKILL.md) | Hardens SaaS paywalls, e-commerce transactions, and hidden-outcome flows against URL/Storage tampering, premature QR/API calls, and SSR/XHR payload leaks. |
-| [`subtle-loophole-defense`](skills/subtle-loophole-defense/SKILL.md) | Closes subtle edge-case bypasses: Unicode/whitespace/case normalization desyncs, rounding & type confusion, DOM `disabled`/`hidden` tampering, step-skipping/TOCTOU races, and `.map`/debug leaks. |
-| [`owasp-injection-xss-defense`](skills/owasp-injection-xss-defense/SKILL.md) | Prevents **SQL Injection (SQLi)**, **XSS** (Stored/Reflected/DOM + CSP), and **File Upload vulnerabilities** (magic bytes, UUID paths, SVG XSS). |
-| [`auth-access-ddos-defense`](skills/auth-access-ddos-defense/SKILL.md) | Prevents **Brute Force / Credential Stuffing**, **IDOR / Broken Access Control**, and **Application-Layer DDoS** / resource exhaustion. |
-| [`secrets-and-supply-chain-defense`](skills/secrets-and-supply-chain-defense/SKILL.md) | Prevents **API Key / Secret Exposure** (`NEXT_PUBLIC_`, git history, logs) and **Vulnerable Dependencies** (lockfiles, CVE audits, lifecycle scripts). |
-| [`state-sync-and-edge-cases`](skills/state-sync-and-edge-cases/SKILL.md) | Catches multi-path state desyncs ("enable via A, disable via B"), hydration flashes, and the 5-vector boundary/XSS/rapid-click suite. |
-| [`ui-mobile-a11y-audit`](skills/ui-mobile-a11y-audit/SKILL.md) | Catches `z-index` stacking overlaps, missing features on `375px` mobile viewports, i18n async toast mismatches, SEO canonical errors, and WCAG contrast / Accessibility Tree leaks. |
-| [`qa-bug-report`](skills/qa-bug-report/SKILL.md) | Formats findings with Severity, numbered Steps to Reproduce, Actual vs. Expected behavior, and code-level hardening fixes. |
-
-### Standalone Field Guide
-- [`Basic_QA_Bug_Hunting_Guide.md`](Basic_QA_Bug_Hunting_Guide.md) — Domain-agnostic English field guide covering the 7 core DevTools QA skills.
+Small, composable, defensive skills built to stop AI-generated ("vibe-coded") and production web apps from leaking state, trusting browser inputs, or falling to common DevTools and OWASP attacks.
 
 ---
 
-## Multi-Agent Setup (Antigravity + Claude Code + Codex)
+## Installation (30-Second Setup)
 
-### Quick Install Script (All or Selected Agents)
+Pick **one** install method per agent so you don't load duplicate skills.
 
-Clone the repository once, then run the setup script:
+<details>
+<summary><strong>Antigravity</strong></summary>
 
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git
-cd Checker-Hate-this-shjt-
-.\scripts\setup.ps1 -Target all   # or: antigravity | claude | codex
-```
-
-**macOS / Linux (Bash):**
-```bash
-git clone https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git
-cd Checker-Hate-this-shjt-
-bash ./scripts/setup.sh --target all   # or: antigravity | claude | codex
-```
-
----
-
-### Manual Setup by Platform
-
-#### 1. Antigravity
 ```bash
 agy plugin install https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git
 ```
-Or clone directly into `~/.gemini/config/plugins/checker-hate-this-shjt` (global) or `.agents/plugins/checker-hate-this-shjt/` (workspace). Pair with the `chrome-devtools` plugin for live browser audits.
 
-#### 2. Claude Code
-- **Plugin format:** Includes [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) + [`CLAUDE.md`](CLAUDE.md) + `skills/*/SKILL.md`.
-- **Manual skill install:** Copy `skills/*` into `~/.claude/skills/` (done automatically by `setup.sh --target claude` / `setup.ps1 -Target claude`).
+Or run the cross-platform setup script (installs into `~/.gemini/config/plugins/checker-hate-this-shjt`):
 
-#### 3. OpenAI Codex CLI
-- **Instructions:** Includes root [`AGENTS.md`](AGENTS.md) for project-level use, or append [`rules/AGENTS.md`](rules/AGENTS.md) to `~/.codex/AGENTS.md`.
-- **Skills:** Copy `skills/*` into `~/.codex/skills/` (done automatically by `setup.sh --target codex` / `setup.ps1 -Target codex`).
+```powershell
+# Windows PowerShell
+.\scripts\setup.ps1 -Target antigravity
+```
+
+```bash
+# macOS / Linux
+bash ./scripts/setup.sh --target antigravity
+```
+
+Pair with the `chrome-devtools` plugin in Antigravity for live F12 Console, Network, and 375px viewport audits.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Install via the built-in plugin marketplace (`.claude-plugin/marketplace.json`):
+
+```bash
+claude plugin marketplace add AlextranZzzz/Checker-Hate-this-shjt-
+claude plugin install checker-hate-this-shjt@alextranzzzz
+```
+
+Or install all skills directly into `~/.claude/skills/`:
+
+```bash
+bash ./scripts/setup.sh --target claude
+```
+
+</details>
+
+<details>
+<summary><strong>OpenAI Codex CLI</strong></summary>
+
+Install via plugin marketplace:
+
+```bash
+codex plugin marketplace add AlextranZzzz/Checker-Hate-this-shjt-
+codex plugin add checker-hate-this-shjt@alextranzzzz
+```
+
+Or install all skills directly into `~/.codex/skills/`:
+
+```bash
+bash ./scripts/setup.sh --target codex
+```
+
+</details>
+
+<details>
+<summary><strong>All Agents / Editable Local Copy (`skills.sh` or Setup Script)</strong></summary>
+
+```bash
+npx skills@latest add AlextranZzzz/Checker-Hate-this-shjt-
+```
+
+Or install for Antigravity, Claude Code, and Codex at once:
+
+```powershell
+# Windows PowerShell
+.\scripts\setup.ps1 -Target all
+```
+
+```bash
+# macOS / Linux
+bash ./scripts/setup.sh --target all
+```
+
+Maintainers can symlink live repo skills with `bash ./scripts/link-skills.sh` so `git pull` updates all harnesses automatically.
+
+</details>
+
+---
+
+## Reference
+
+Skills are split on one axis: **who invokes them** (see [`.agents/conventions.md`](./.agents/conventions.md)).
+
+- **User-invoked** skills are explicit workflows/routers triggered only when you call them (e.g., `/ask-checker`, `/devtools-defense-triage`).
+- **Model-invoked** skills are defensive engineering disciplines that the agent reaches for automatically while coding or reviewing—or that you can invoke directly.
+
+### User-Invoked
+
+- **[ask-checker](./skills/ask-checker/SKILL.md)**: Router that matches your situation (live audit, backend review, checkout hardening, or pre-deploy check) to the right skill(s).
+- **[devtools-defense-triage](./skills/devtools-defense-triage/SKILL.md)**: Full 5-step Chrome DevTools, OWASP, and mobile defensive audit pipeline that outputs a developer-ready bug report.
+
+### Model-Invoked
+
+- **[client-trust-hardening](./skills/client-trust-hardening/SKILL.md)**: Harden paywalls, e-commerce checkouts, and hidden-outcome flows against URL/Storage tampering, premature QR/API calls, and SSR/XHR payload leaks.
+- **[subtle-loophole-defense](./skills/subtle-loophole-defense/SKILL.md)**: Close edge-case bypasses including Unicode/whitespace/case tricks, rounding/type confusion, DOM `disabled`/`hidden` tampering, step-skipping/TOCTOU races, and `.map`/debug leaks.
+- **[owasp-injection-xss-defense](./skills/owasp-injection-xss-defense/SKILL.md)**: Prevent SQL Injection (SQLi), XSS (Stored/Reflected/DOM + CSP), and File Upload vulnerabilities (magic bytes, UUID paths, SVG XSS).
+- **[auth-access-ddos-defense](./skills/auth-access-ddos-defense/SKILL.md)**: Prevent Brute Force / Credential Stuffing, IDOR / Broken Access Control, and Application-Layer DDoS / resource exhaustion.
+- **[secrets-and-supply-chain-defense](./skills/secrets-and-supply-chain-defense/SKILL.md)**: Prevent API key/secret exposure (`NEXT_PUBLIC_`, git history, logs) and Vulnerable Dependencies (lockfiles, CVE audits, lifecycle scripts).
+- **[state-sync-and-edge-cases](./skills/state-sync-and-edge-cases/SKILL.md)**: Catch multi-path UI state desyncs, SSR hydration flicker, and 5-vector boundary/XSS/rapid-click bugs.
+- **[ui-mobile-a11y-audit](./skills/ui-mobile-a11y-audit/SKILL.md)**: Audit `z-index` stacking overlaps, `375px` mobile feature parity, i18n async toast mismatches, SEO canonicals, and WCAG AA contrast.
+- **[qa-bug-report](./skills/qa-bug-report/SKILL.md)**: Format audit findings with Severity, reproducible Steps, Actual vs. Expected behavior, and code-level hardening fixes.
+
+---
+
+## Always-On Rules & Field Guide
+
+- **Antigravity plugin rule:** [`rules/AGENTS.md`](./rules/AGENTS.md)
+- **Codex / Claude Code root rules:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md)
+- **Scope & contribution bar:** [`SCOPE.md`](./SCOPE.md)
+- **Standalone field guide:** [`Basic_QA_Bug_Hunting_Guide.md`](./Basic_QA_Bug_Hunting_Guide.md)
 
 ---
 
 ## Validation & CI/CD
 
-Run local structure and link validation anytime:
+Run local manifest, `agents/openai.yaml` parity, version sync, and link checks anytime:
+
 ```bash
 python3 scripts/validate.py
+python3 scripts/sync-version.py --check
 ```
 
-The GitHub Actions workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) automatically:
-1. Validates manifests, `SKILL.md` frontmatter, and all Markdown links (`scripts/validate.py`).
-2. Tests fresh and idempotent installs on **Ubuntu**, **macOS**, and **Windows** (`setup.sh` / `setup.ps1`).
-3. Packages clean `.tar.gz` and `.zip` release bundles on `main` pushes and `v*` tags.
+The GitHub Actions workflow ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs those checks on every push/PR, tests fresh and idempotent installs across **Ubuntu**, **macOS**, and **Windows**, and packages release bundles on `main` pushes and `v*` tags.
 
 ---
 
 ## Ethical & Authorized Use
+
 This toolkit is strictly for **authorized QA testing, code review, and defensive security hardening** of web applications you own or have permission to audit.

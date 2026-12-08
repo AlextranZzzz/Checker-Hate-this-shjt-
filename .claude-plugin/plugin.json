@@ -1,6 +1,35 @@
 {
   "name": "checker-hate-this-shjt",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Defensive web QA, OWASP security hardening, and anti-DevTools-bypass plugin for Antigravity, Claude Code, and Codex.",
-  "repository": "https://github.com/AlextranZzzz/Checker-Hate-this-shjt-.git"
+  "author": {
+    "name": "AlextranZzzz",
+    "url": "https://github.com/AlextranZzzz"
+  },
+  "homepage": "https://github.com/AlextranZzzz/Checker-Hate-this-shjt-",
+  "repository": "https://github.com/AlextranZzzz/Checker-Hate-this-shjt-",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "qa",
+    "devtools",
+    "owasp",
+    "hardening",
+    "xss",
+    "sqli",
+    "idor",
+    "skills"
+  ],
+  "skills": [
+    "./skills/ask-checker",
+    "./skills/devtools-defense-triage",
+    "./skills/client-trust-hardening",
+    "./skills/subtle-loophole-defense",
+    "./skills/owasp-injection-xss-defense",
+    "./skills/auth-access-ddos-defense",
+    "./skills/secrets-and-supply-chain-defense",
+    "./skills/state-sync-and-edge-cases",
+    "./skills/ui-mobile-a11y-audit",
+    "./skills/qa-bug-report"
+  ]
 }
