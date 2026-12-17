@@ -13,3 +13,4 @@ Available skills under `skills/`:
 - `ui-mobile-a11y-audit` — `z-index`, `375px` mobile parity, i18n, SEO, and WCAG contrast
 - `qa-bug-report` — Standardized developer-ready bug report template
 - `evidence-driven-scope-discipline` — Evidence-driven reasoning, minimal intervention, and anti-scope-creep execution
+- `prompt-injection-defense` — Direct/indirect prompt injection, RAG isolation, LLM tool-use, and exfiltration defense
