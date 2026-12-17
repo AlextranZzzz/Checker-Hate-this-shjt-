@@ -28,8 +28,10 @@
     "./skills/owasp-injection-xss-defense",
     "./skills/auth-access-ddos-defense",
     "./skills/secrets-and-supply-chain-defense",
+    "./skills/prompt-injection-defense",
     "./skills/state-sync-and-edge-cases",
     "./skills/ui-mobile-a11y-audit",
+    "./skills/evidence-driven-scope-discipline",
     "./skills/qa-bug-report"
   ]
 }

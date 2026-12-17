@@ -115,6 +115,8 @@ Skills are split on one axis: **who invokes them** (see [`.agents/conventions.md
 - **[secrets-and-supply-chain-defense](./skills/secrets-and-supply-chain-defense/SKILL.md)**: Prevent API key/secret exposure (`NEXT_PUBLIC_`, git history, logs) and Vulnerable Dependencies (lockfiles, CVE audits, lifecycle scripts).
 - **[state-sync-and-edge-cases](./skills/state-sync-and-edge-cases/SKILL.md)**: Catch multi-path UI state desyncs, SSR hydration flicker, and 5-vector boundary/XSS/rapid-click bugs.
 - **[ui-mobile-a11y-audit](./skills/ui-mobile-a11y-audit/SKILL.md)**: Audit `z-index` stacking overlaps, `375px` mobile feature parity, i18n async toast mismatches, SEO canonicals, and WCAG AA contrast.
+- **[prompt-injection-defense](./skills/prompt-injection-defense/SKILL.md)**: Harden LLM apps, RAG pipelines, and AI agents against Direct/Indirect Prompt Injection, tool-use abuse, and Markdown/image exfiltration.
+- **[evidence-driven-scope-discipline](./skills/evidence-driven-scope-discipline/SKILL.md)**: Enforce evidence-before-assumptions, strict user-intent boundaries, minimal intervention, anti-scope-creep execution, and honest verification reporting.
 - **[qa-bug-report](./skills/qa-bug-report/SKILL.md)**: Format audit findings with Severity, reproducible Steps, Actual vs. Expected behavior, and code-level hardening fixes.
 
 ---

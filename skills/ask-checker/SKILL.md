@@ -20,8 +20,10 @@ Recommend or invoke the matching model-invoked skill(s):
 - **SQL Injection, XSS / CSP, or File Upload hardening:** `owasp-injection-xss-defense`
 - **Brute Force / Credential Stuffing, IDOR / Broken Access Control, or DDoS / Rate Limiting:** `auth-access-ddos-defense`
 - **Exposed API keys / `.env` / frontend bundle leaks or Vulnerable Dependencies:** `secrets-and-supply-chain-defense`
+- **LLM apps, RAG pipelines, or AI tool-calling (Direct/Indirect Prompt Injection & exfiltration):** `prompt-injection-defense`
 - **Multi-path UI state desync, SSR hydration flicker, or 5-vector boundary/XSS/rapid-click tests:** `state-sync-and-edge-cases`
 - **`z-index` overlaps, `375px` mobile feature parity, i18n toasts, SEO, or WCAG contrast:** `ui-mobile-a11y-audit`
+- **Strict scope discipline, minimal intervention, and evidence-driven verification:** `evidence-driven-scope-discipline`
 - **Formatting audit findings into developer-ready tickets:** `qa-bug-report`
 
 ## How to Respond
