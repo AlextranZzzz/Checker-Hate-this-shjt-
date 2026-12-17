@@ -12,7 +12,7 @@
 - [`rules/AGENTS.md`](rules/AGENTS.md) (Antigravity plugin rule)
 - [`AGENTS.md`](AGENTS.md) (Codex root instructions) & [`CLAUDE.md`](CLAUDE.md) (Claude Code root instructions)
 
-### 9 Modular Agent Skills
+### 10 Modular Agent Skills
 | Skill | Purpose |
 | :--- | :--- |
 | [`devtools-defense-triage`](skills/devtools-defense-triage/SKILL.md) | 5-step Chrome DevTools inspection pipeline (`Console`, `Network`, `Application`, Security Hardening, Boundaries, `375px` Mobile & Lighthouse). |
@@ -24,6 +24,7 @@
 | [`state-sync-and-edge-cases`](skills/state-sync-and-edge-cases/SKILL.md) | Catches multi-path state desyncs ("enable via A, disable via B"), hydration flashes, and the 5-vector boundary/XSS/rapid-click suite. |
 | [`ui-mobile-a11y-audit`](skills/ui-mobile-a11y-audit/SKILL.md) | Catches `z-index` stacking overlaps, missing features on `375px` mobile viewports, i18n async toast mismatches, SEO canonical errors, and WCAG contrast / Accessibility Tree leaks. |
 | [`qa-bug-report`](skills/qa-bug-report/SKILL.md) | Formats findings with Severity, numbered Steps to Reproduce, Actual vs. Expected behavior, and code-level hardening fixes. |
+| [`evidence-driven-scope-discipline`](skills/evidence-driven-scope-discipline/SKILL.md) | Enforces evidence-before-assumptions, strict user-intent boundaries, minimal intervention, anti-scope-creep execution, and honest verification reporting. |
 
 ### Standalone Field Guide
 - [`Basic_QA_Bug_Hunting_Guide.md`](Basic_QA_Bug_Hunting_Guide.md) — Domain-agnostic English field guide covering the 7 core DevTools QA skills.

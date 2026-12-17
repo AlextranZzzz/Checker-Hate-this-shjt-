@@ -12,3 +12,4 @@ Available skills under `skills/`:
 - `state-sync-and-edge-cases` — Multi-path state sync, hydration, and 5-vector boundary checks
 - `ui-mobile-a11y-audit` — `z-index`, `375px` mobile parity, i18n, SEO, and WCAG contrast
 - `qa-bug-report` — Standardized developer-ready bug report template
+- `evidence-driven-scope-discipline` — Evidence-driven reasoning, minimal intervention, and anti-scope-creep execution
