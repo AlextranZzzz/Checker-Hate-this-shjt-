@@ -1,0 +1,24 @@
+{
+  "name": "alextranzzzz",
+  "owner": {
+    "name": "AlextranZzzz",
+    "url": "https://github.com/AlextranZzzz"
+  },
+  "description": "Defensive web QA and OWASP hardening agent skills as an installable plugin marketplace.",
+  "plugins": [
+    {
+      "name": "checker-hate-this-shjt",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Defensive web QA, OWASP security hardening, and anti-DevTools-bypass skills for Antigravity, Claude Code, and Codex.",
+      "category": "security",
+      "keywords": [
+        "security",
+        "qa",
+        "devtools",
+        "owasp",
+        "hardening"
+      ]
+    }
+  ]
+}

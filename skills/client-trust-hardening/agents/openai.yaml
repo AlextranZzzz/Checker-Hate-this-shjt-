@@ -1,0 +1,3 @@
+interface:
+  display_name: "Client-Trust Hardening"
+  short_description: "Harden paywalls, checkouts, and outcome leaks"

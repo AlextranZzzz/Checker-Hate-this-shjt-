@@ -1,0 +1,3 @@
+interface:
+  display_name: "Injection, XSS & Upload Defense"
+  short_description: "Prevent SQLi, XSS/CSP gaps, and unsafe uploads"

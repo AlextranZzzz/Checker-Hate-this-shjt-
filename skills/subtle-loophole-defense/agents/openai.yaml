@@ -1,0 +1,3 @@
+interface:
+  display_name: "Subtle Loophole Defense"
+  short_description: "Close normalization, math, TOCTOU, and IDOR gaps"

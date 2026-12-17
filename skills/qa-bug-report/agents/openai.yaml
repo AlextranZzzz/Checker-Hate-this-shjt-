@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Bug Report"
+  short_description: "Format reproducible bugs with hardening fixes"

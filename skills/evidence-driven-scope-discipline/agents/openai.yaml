@@ -1,0 +1,3 @@
+interface:
+  display_name: "Evidence & Scope Discipline"
+  short_description: "Enforce verified evidence, minimal diffs, and scope"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Auth, Access & DDoS Defense"
+  short_description: "Stop brute force, IDOR, and Layer-7 DDoS"

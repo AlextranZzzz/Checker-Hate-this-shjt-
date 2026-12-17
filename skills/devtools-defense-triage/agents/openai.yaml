@@ -1,0 +1,5 @@
+interface:
+  display_name: "DevTools Defense Triage"
+  short_description: "5-step DevTools, OWASP, and mobile audit"
+policy:
+  allow_implicit_invocation: false

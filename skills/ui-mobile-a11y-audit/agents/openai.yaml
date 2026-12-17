@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI, Mobile & A11y Audit"
+  short_description: "Check z-index, 375px mobile, i18n, and WCAG"

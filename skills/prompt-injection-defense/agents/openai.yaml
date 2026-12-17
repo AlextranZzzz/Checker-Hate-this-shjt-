@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prompt Injection Defense"
+  short_description: "Harden LLM apps, RAG, and tools against injection"
